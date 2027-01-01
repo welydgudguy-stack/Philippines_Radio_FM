@@ -1,0 +1,6 @@
+{
+  "name": "Philippines Radio FM",
+  "description": "Listen to live and offline Philippine FM and AM radio stations with background playback and automatic offline clip saving.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

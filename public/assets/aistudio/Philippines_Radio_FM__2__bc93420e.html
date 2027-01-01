@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073bd8">
+<title>Philippines Radio FM</title>
+<style>
+:root{--blue:#073bd8;--blue2:#0755f4;--navy:#07164f;--red:#ed2638;--gold:#ffc928;--bg:#f2f5ff;--card:#fff;--ink:#101943;--muted:#697392;--line:#e2e8fb;--shadow:0 9px 26px #061d6b18}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eaf0ff,#f8f9ff 48%,#e9efff);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
+body.dark{--bg:#08143a;--card:#111f4c;--ink:#f5f7ff;--muted:#aab5d7;--line:#263867;--shadow:0 9px 26px #0005;background:#060f2c}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:510px;min-height:100vh;margin:auto;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 50px #0b2d8a18;padding-bottom:90px}
+.top{background:linear-gradient(130deg,#0635c9,#0758ee);color:#fff;padding:22px 20px 18px;border-radius:0 0 27px 27px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff25;border-radius:50%;right:-85px;top:-125px;box-shadow:0 0 0 20px #ffffff0a,0 0 0 42px #ffffff08}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.4px}.flag{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:27px;box-shadow:0 3px 12px #001b7b44}
+.theme{background:#03194e;border-radius:30px;padding:6px 10px;color:#fff;display:flex;gap:8px;align-items:center;font-size:17px}
+main{padding:17px 15px 20px}.screen{display:none}.screen.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 14px}.section-head h2{font-size:20px;margin:0}.sub{color:var(--muted);font-size:12px}
+.search{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:18px;box-shadow:var(--shadow);margin-bottom:15px}.search input{border:0;outline:0;background:transparent;color:var(--ink);width:100%}
+.station-list{display:grid;gap:10px}.station{display:flex;align-items:center;gap:12px;background:var(--card);padding:11px;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);min-width:0}
+.logo{width:52px;height:52px;flex:0 0 52px;border-radius:15px;background:linear-gradient(145deg,#073bd8,#ed2638);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;text-align:center;line-height:1.05;box-shadow:inset 0 0 0 2px #ffffff55}
+.station-info{min-width:0;flex:1}.station-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.station-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.circle{width:38px;height:38px;border-radius:50%;background:var(--blue2);color:white;font-size:17px;box-shadow:0 4px 10px #0642d955;flex:0 0 auto}.heart{background:transparent;color:#e52e55;font-size:21px;padding:4px}
+.hero{background:linear-gradient(145deg,#092caa,#06154f 70%);color:#fff;border-radius:25px;padding:25px 18px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow);margin:3px 0 18px}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff1b;border-radius:50%;top:-150px;left:-70px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff08}
+.radio-art{width:158px;height:158px;margin:3px auto 18px;border-radius:34px;background:linear-gradient(145deg,#f9d522 0 30%,#0838d8 31% 68%,#ed2339 69%);border:5px solid #fff;box-shadow:0 12px 30px #0005;display:grid;place-items:center;font-size:29px;font-weight:1000;font-style:italic;text-shadow:2px 3px #07154c;transform:rotate(-2deg)}
+.hero h2{margin:0;font-size:20px}.hero p{margin:5px 0 18px;color:#dce5ff;font-size:13px}.equalizer{height:58px;display:flex;align-items:end;justify-content:center;gap:4px;margin:4px auto 18px}.equalizer i{width:7px;border-radius:4px 4px 0 0;background:linear-gradient(#30d5ff,#9c3dff);height:var(--h)}
+.controls{display:flex;align-items:center;justify-content:center;gap:19px}.controls button{border-radius:50%;background:#0649db;color:#fff;width:48px;height:48px;font-size:19px;box-shadow:0 5px 15px #0004}.controls .mainplay{width:70px;height:70px;background:linear-gradient(145deg,#21bfff,#0643dc);font-size:26px;border:3px solid #ffffff65}
+.volume{display:flex;align-items:center;gap:10px;margin:19px 8px 0}.volume input{width:100%;accent-color:#fff}.livepill{display:inline-flex;align-items:center;gap:7px;border-radius:20px;background:#ffffff20;padding:6px 12px;margin-top:13px;font-size:12px}.dot{width:9px;height:9px;background:#ff3853;border-radius:50%;box-shadow:0 0 0 4px #ff385333}
+.wave{height:150px;border-radius:22px;background:linear-gradient(180deg,#eaf0ff,#fff);display:grid;place-items:center;margin:8px 0 18px;font-size:78px}
+body.dark .wave{background:#1a2b5a}
+.switchrow{display:flex;align-items:center;justify-content:space-between;padding:15px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin:14px 0}.switch{width:62px;height:34px;border-radius:25px;background:#9ba5bd;padding:4px;transition:.2s}.switch:after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:white;transition:.2s;box-shadow:0 2px 6px #0003}.switch.on{background:#12b85b}.switch.on:after{transform:translateX(28px)}
+.info{background:#e8f1ff;color:#103b9c;border:1px solid #cbdcff;border-radius:15px;padding:12px;font-size:12px;line-height:1.5;margin-top:12px}body.dark .info{background:#142d61;color:#d7e4ff;border-color:#29477f}
+.empty{text-align:center;padding:28px 14px;color:var(--muted)}.empty .big{font-size:76px;margin-bottom:10px}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:8px}
+.rowitem{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);padding:15px;border-radius:16px;margin-bottom:9px;box-shadow:var(--shadow)}.rowitem b{font-size:14px}.rowitem small{display:block;color:var(--muted);margin-top:4px}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;width:100%;outline:0}
+.backtitle{display:flex;align-items:center;gap:13px;color:white;font-weight:800;font-size:17px}.backbtn{width:36px;height:36px;border-radius:50%;background:#001d75;color:white;font-size:20px}
+.bottom{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(510px,100%);height:78px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:#061443;color:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px #06144322}
+.nav{background:transparent;color:#e6ebff;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}.nav span{font-size:21px}.nav.active{background:#084be9;color:#fff;box-shadow:0 4px 14px #0004}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}.toast{position:fixed;z-index:30;bottom:94px;left:50%;transform:translateX(-50%);background:#091b53;color:white;padding:11px 16px;border-radius:20px;font-size:12px;box-shadow:var(--shadow);display:none;max-width:90%;text-align:center}
+.about-logo{width:130px;height:130px;border-radius:28px;margin:10px auto 16px}
+@media(min-width:700px){body{padding:20px 0}.app{min-height:calc(100vh - 40px);border-radius:28px}.bottom{bottom:20px;border-radius:18px}.toast{bottom:112px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top" id="topbar">
+ <div class="topline">
+  <div class="brand"><div class="flag">🇵🇭</div><span>Philippines<br>Radio FM</span></div>
+  <button class="theme" id="themeBtn" aria-label="Toggle theme">☀️ <span>🌙</span></button>
+ </div>
+</header>
+<main>
+<section class="screen active" id="home">
+ <div class="search">🔎 <input id="searchHome" placeholder="Search stations..." autocomplete="off"></div>
+ <div class="section-head"><h2>Popular Stations</h2><span class="sub" id="stationCount">Philippines 🇵🇭</span></div>
+ <div class="station-list" id="homeStations"></div>
+ <div class="notice">Live streams are provided by the stations or their radio directory hosts. Availability may vary by broadcaster and region.</div>
+</section>
+<section class="screen" id="player">
+ <div class="section-head"><button class="backbtn" data-back>‹</button><span>Now Playing</span><button class="heart" id="playerFav">♡</button></div>
+ <div class="hero">
+  <div class="radio-art" id="playerLogo">DZMM<br>630</div>
+  <h2 id="playerName">Select a station</h2><p id="playerLocation">Philippines 🇵🇭</p>
+  <div class="equalizer" aria-hidden="true"><i style="--h:18px"></i><i style="--h:30px"></i><i style="--h:43px"></i><i style="--h:24px"></i><i style="--h:51px"></i><i style="--h:35px"></i><i style="--h:56px"></i><i style="--h:29px"></i><i style="--h:45px"></i><i style="--h:22px"></i><i style="--h:38px"></i><i style="--h:18px"></i></div>
+  <div class="controls"><button id="prevBtn">|◀</button><button class="mainplay" id="playBtn">▶</button><button id="nextBtn">▶|</button></div>
+  <div class="volume">🔊 <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div>
+  <div class="livepill"><span class="dot"></span><span id="playStatus">Ready to play</span></div>
+ </div>
+ <div class="rowitem"><div><b>Audio stream</b><small id="streamStatus">Choose a station to start listening.</small></div><span>📻</span></div>
+ <audio id="audio" preload="none" crossorigin="anonymous"></audio>
+</section>
+<section class="screen" id="offline">
+ <div class="section-head"><div class="backtitle"><button class="backbtn" data-back>‹</button>Offline Playback</div></div>
+ <div class="wave">📻⬇️</div>
+ <div style="text-align:center"><h2 style="margin:0 0 8px">OFFLINE MODE</h2><p class="sub" style="font-size:14px;line-height:1.5">Save audio from stations you listen to and replay saved recordings without internet.</p></div>
+ <div class="switchrow"><div><b>OFFLINE MODE</b><small class="sub" style="display:block;margin-top:4px" id="offlineState">OFF</small></div><button class="switch" id="offlineSwitch" aria-label="Toggle offline mode" aria-pressed="false"></button></div>
+ <div class="info">ⓘ When enabled, saved audio clips can be played offline. Live radio cannot be downloaded in full; saving depends on browser recording support and the broadcaster's stream permissions/CORS settings.</div>
+ <div class="section-head" style="margin-top:22px"><h2>Saved for offline</h2><span class="sub" id="savedCount">0 clips</span></div>
+ <div id="savedList" class="station-list"></div>
+</section>
+<section class="screen" id="favorites">
+ <div class="section-head"><h2>♥ My Favorites</h2></div>
+ <div id="favoriteList" class="station-list"></div>
+</section>
+<section class="screen" id="countries">
+ <div class="section-head"><h2>🌐 Browse by Country</h2></div>
+ <select id="countrySelect"><option value="Philippines">🇵🇭 Philippines</option><option value="Philippines">Philippines (default)</option></select>
+ <p class="notice">This app is configured for Philippine radio stations. Country selection is reserved for future station catalogs.</p>
+ <div class="section-head"><h2>Philippines stations</h2></div><div id="countryStations" class="station-list"></div>
+</section>
+<section class="screen" id="settings">
+ <div class="section-head"><h2>⚙️ Settings</h2></div>
+ <div class="rowitem"><div><b>App Theme</b><small>Switch between light and dark mode</small></div><button class="circle" id="settingsTheme">☀</button></div>
+ <div class="rowitem"><div><b>Language</b><small>English</small></div><span>›</span></div>
+ <div class="rowitem"><div><b>About App</b><small>Philippines Radio FM</small></div><button data-go="about">›</button></div>
+ <div class="rowitem"><div><b>Privacy Policy</b><small>Privacy information</small></div><button id="privacyBtn">View ›</button></div>
+ <div class="rowitem"><div><b>Rate App</b><small>Enjoying the radio?</small></div><span>⭐</span></div>
+ <div class="rowitem"><div><b>Share App</b><small>Share Philippines Radio FM</small></div><button id="shareBtn">Share ›</button></div>
+</section>
+<section class="screen" id="about">
+ <div class="section-head"><div class="backtitle"><button class="backbtn" data-back>‹</button>About</div></div>
+ <div class="hero" style="background:var(--card);color:var(--ink)">
+  <div class="radio-art about-logo">🇵🇭<br>📻</div><h2>Philippines Radio FM</h2><p style="color:var(--muted)">Listen to your favorite Philippine radio stations anytime, anywhere!</p>
+ </div>
+ <div class="rowitem"><div><b>✉ Developer</b><small>Radio FM Apps</small></div></div>
+ <div class="rowitem"><div><b>✉ Contact Us</b><small>support@radiofm.app</small></div></div>
+ <div class="rowitem"><div><b>Version</b><small>1.0.0</small></div></div>
+</section>
+</main>
+<nav class="bottom" aria-label="Main navigation">
+ <button class="nav active" data-screen="home"><span>⌂</span>Home</button>
+ <button class="nav" data-screen="favorites"><span>♥</span>Favorites</button>
+ <button class="nav" data-screen="offline"><span>✈</span>Offline</button>
+ <button class="nav" data-screen="settings"><span>⚙</span>Settings</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+(() => {
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const audio=$('#audio');
+const seed=[
+ {name:'DZMM Radyo Patrol 630',frequency:'630 AM',city:'Manila',tag:'DZMM 630',search:'DZMM Radyo Patrol 630'},
+ {name:'ABS-CBN Radio',frequency:'Online',city:'Philippines',tag:'ABS-CBN',search:'MOR Philippines'},
+ {name:'Love Radio 90.7',frequency:'90.7 FM',city:'Manila',tag:'LOVE 90.7',search:'90.7 Love Radio Manila'},
+ {name:'Easy Rock 96.3',frequency:'96.3 FM',city:'Manila',tag:'EASY ROCK',search:'96.3 Easy Rock Manila'},
+ {name:'RX 93.1',frequency:'93.1 FM',city:'Metro Manila',tag:'RX 93.1',search:'Monster RX 93.1 Manila'},
+ {name:'DZRH',frequency:'News & Talk',city:'Manila',tag:'DZRH',search:'DZRH Manila'},
+ {name:'Magic 89.9',frequency:'89.9 FM',city:'Manila',tag:'MAGIC 89.9',search:'Magic 89.9 Manila'},
+ {name:'Barangay LS 97.1',frequency:'97.1 FM',city:'Manila',tag:'BARANGAY',search:'Barangay LS 97.1 Manila'},
+ {name:'Mellow 94.7',frequency:'94.7 FM',city:'Manila',tag:'MELLOW',search:'Mellow 94.7 Manila'}
+];
+let stations=seed.map((s,i)=>({...s,id:'ph'+i,url:'',favicon:'',resolved:false}));
+let current=-1, favorites=JSON.parse(localStorage.getItem('phrfav')||'[]'), stack=['home'], offlineOn=false, recorder=null, chunks=[], recordingTimer=null, db=null, activeObjectUrl=null;
+const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2800)};
+function saveFav(){localStorage.setItem('phrfav',JSON.stringify(favorites))}
+function showScreen(id,push=true){
+ if(!$('#'+id))id='home';
+ if(push&&stack[stack.length-1]!==id){stack.push(id);history.pushState({screen:id},'','#'+id)}
+ $$('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
+ $$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));
+ $('#topbar').style.display=['player','about'].includes(id)?'none':'block';
+ if(id==='favorites')renderFavorites();if(id==='offline')renderSaved();if(id==='countries')renderCountries();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function back(){
+ if(stack.length>1){stack.pop();const id=stack[stack.length-1];showScreen(id,false);if(location.hash!=='#'+id)history.replaceState({screen:id},'','#'+id)}
+ else{showScreen('home',false);history.replaceState({screen:'home'},'','#home')}
+}
+window.addEventListener('popstate',()=>{if(stack.length>1){stack.pop();showScreen(stack[stack.length-1],false)}else showScreen('home',false)});
+$$('[data-back]').forEach(b=>b.addEventListener('click',back));
+$$('[data-screen]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.go)));
+function stationCard(s){const isFav=favorites.includes(s.id);return `<article class="station"><div class="logo">${esc(s.tag||s.name.slice(0,9))}</div><div class="station-info" data-play="${s.id}"><strong>${esc(s.name)}</strong><small>📍 ${esc(s.city||'Philippines')} · ${esc(s.frequency||'Live Radio')}</small></div><button class="heart" data-fav="${s.id}" title="Favorite">${isFav?'♥':'♡'}</button><button class="circle" data-play="${s.id}" aria-label="Play ${esc(s.name)}">▶</button></article>`}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderList(el,list){$(el).innerHTML=list.length?list.map(stationCard).join(''):'<div class="empty"><div class="big">📻</div><strong>No stations found</strong>Try another search.</div>'}
+function renderAll(){renderList('#homeStations',stations);renderList('#countryStations',stations);$('#stationCount').textContent=stations.length+' stations'}
+function renderFavorites(){renderList('#favoriteList',stations.filter(s=>favorites.includes(s.id)))}
+document.addEventListener('click',e=>{
+ const fav=e.target.closest('[data-fav]');if(fav){const id=fav.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFav();renderAll();renderFavorites();if(current>=0)updatePlayerFav();toast(favorites.includes(id)?'Added to favorites':'Removed from favorites');return}
+ const play=e.target.closest('[data-play]');if(play){const i=stations.findIndex(s=>s.id===play.dataset.play);if(i>=0)startStation(i);return}
+});
+function updatePlayerFav(){if(current<0)return;$('#playerFav').textContent=favorites.includes(stations[current].id)?'♥':'♡'}
+async function resolveStation(s){
+ if(s.url)return s.url;
+ const queries=[s.search,s.name].filter(Boolean);
+ for(const q of queries){
+  try{
+   const url='https://de1.api.radio-browser.info/json/stations/search?'+new URLSearchParams({name:q,country:'Philippines',hidebroken:'true',limit:'8',order:'votes',reverse:'true'});
+   const r=await fetch(url,{headers:{'User-Agent':'PhilippinesRadioFM/1.0'}});
+   if(!r.ok)continue;const data=await r.json();
+   const item=data.find(x=>x.url_resolved&&/^https?:/.test(x.url_resolved));
+   if(item){s.url=item.url_resolved;s.resolved=true;s.favicon=item.favicon||'';return s.url}
+  }catch(err){console.warn('Station lookup failed',q,err)}
+ }
+ throw new Error('No verified stream URL found for this station yet.');
+}
+async function startStation(i){
+ const s=stations[i];current=i;showScreen('player');$('#playerName').textContent=s.name;$('#playerLocation').textContent=(s.city||'Philippines')+' · Philippines 🇵🇭';$('#playerLogo').textContent=s.tag||s.name;$('#playBtn').textContent='Ⅱ';$('#playStatus').textContent='Connecting…';$('#streamStatus').textContent='Looking up live stream…';updatePlayerFav();
+ try{
+  const url=await resolveStation(s);audio.pause();audio.src=url;audio.volume=Number($('#volume').value);await audio.play();
+  $('#playBtn').textContent='Ⅱ';$('#playStatus').textContent='Live Radio';$('#streamStatus').textContent='Connected to live stream';startRecording(s);
+ }catch(err){$('#playBtn').textContent='▶';$('#playStatus').textContent='Stream unavailable';$('#streamStatus').textContent=err.message;toast(err.message+' Try another station.')}
+}
+$('#playBtn').addEventListener('click',async()=>{if(current<0){toast('Choose a station first');return}if(audio.paused){try{await audio.play();$('#playBtn').textContent='Ⅱ';$('#playStatus').textContent='Live Radio';startRecording(stations[current])}catch(e){toast('Playback could not start. Check your connection.')}}else{audio.pause();stopRecording();$('#playBtn').textContent='▶';$('#playStatus').textContent='Paused'}})
+$('#volume').addEventListener('input',e=>audio.volume=Number(e.target.value));
+$('#prevBtn').onclick=()=>startStation((current-1+stations.length)%stations.length);
+$('#nextBtn').onclick=()=>startStation((current+1)%stations.length);
+$('#playerFav').onclick=()=>{if(current<0)return;const id=stations[current].id;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFav();updatePlayerFav();renderAll();toast('Favorites updated')};
+$('#searchHome').addEventListener('input',e=>renderList('#homeStations',stations.filter(s=>(s.name+' '+s.city+' '+s.frequency).toLowerCase().includes(e.target.value.toLowerCase()))));
+$('#themeBtn').onclick=toggleTheme;$('#settingsTheme').onclick=toggleTheme;
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('phrdark',document.body.classList.contains('dark')?'1':'0')}
+if(localStorage.getItem('phrdark')==='1')document.body.classList.add('dark');
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('PhilippinesRadioFM',1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('clips'))d.createObjectStore('clips',{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+const dbReady=('indexedDB'in window)?openDB().catch(e=>{console.warn(e);return null}):Promise.resolve(null);
+function storeClip(clip){return dbReady.then(d=>{if(!d)return;return new Promise((resolve,reject)=>{const tx=d.transaction('clips','readwrite');tx.objectStore('clips').add(clip);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})})}
+function getClips(){return dbReady.then(d=>{if(!d)return[];return new Promise(resolve=>{const req=d.transaction('clips').objectStore('clips').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>resolve([])})})}
+function deleteClip(id){return dbReady.then(d=>{if(!d)return;return new Promise(resolve=>{const tx=d.transaction('clips','readwrite');tx.objectStore('clips').delete(Number(id));tx.oncomplete=resolve;tx.onerror=resolve})})}
+function startRecording(s){
+ stopRecording();if(!offlineOn)return;
+ if(!window.MediaRecorder||!audio.captureStream){toast('This browser cannot record stream audio for offline replay.');return}
+ try{
+  const stream=audio.captureStream?audio.captureStream():audio.mozCaptureStream();
+  if(!stream.getAudioTracks().length){toast('Audio recording is not available for this stream.');return}
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
+  recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+  chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  recorder.onstop=async()=>{if(!chunks.length)return;const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});if(blob.size<10000)return;try{await storeClip({name:s.name,stationId:s.id,created:Date.now(),blob,type:blob.type});toast('Audio clip saved for offline playback');renderSaved()}catch(e){toast('Could not save recording: storage unavailable')}};
+  recorder.start(1000);
+  recordingTimer=setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop()},60000);
+ }catch(e){console.warn(e);toast('Recording blocked by the browser or stream provider.')}
+}
+function stopRecording(){if(recordingTimer)clearTimeout(recordingTimer);recordingTimer=null;if(recorder&&recorder.state==='recording'){try{recorder.stop()}catch(e){}}recorder=null}
+$('#offlineSwitch').onclick=()=>{offlineOn=!offlineOn;$('#offlineSwitch').classList.toggle('on',offlineOn);$('#offlineSwitch').setAttribute('aria-pressed',String(offlineOn));$('#offlineState').textContent=offlineOn?'ON':'OFF';localStorage.setItem('phroffline',offlineOn?'1':'0');if(offlineOn){toast('Offline mode enabled. New eligible playback will be recorded for 60 seconds.');if(current>=0&&!audio.paused)startRecording(stations[current])}else{stopRecording();toast('Offline mode disabled')}};
+offlineOn=localStorage.getItem('phroffline')==='1';$('#offlineSwitch').classList.toggle('on',offlineOn);$('#offlineSwitch').setAttribute('aria-pressed',String(offlineOn));$('#offlineState').textContent=offlineOn?'ON':'OFF';
+async function renderSaved(){const clips=await getClips();$('#savedCount').textContent=clips.length+' clips';$('#savedList').innerHTML=clips.length?clips.map(c=>`<article class="station"><div class="logo">OFFLINE</div><div class="station-info"><strong>${esc(c.name)}</strong><small>Saved ${new Date(c.created).toLocaleString()}</small></div><button class="circle" data-clip="${c.id}">▶</button><button class="heart" data-delete="${c.id}">✕</button></article>`).join(''):'<div class="empty"><div class="big">📻</div><strong>No offline recordings yet</strong>Turn Offline Mode ON, then play a station with recording support. A short clip will be saved automatically.</div>'}
+document.addEventListener('click',async e=>{
+ const clip=e.target.closest('[data-clip]');if(clip){const c=(await getClips()).find(x=>x.id===Number(clip.dataset.clip));if(!c)return;if(activeObjectUrl)URL.revokeObjectURL(activeObjectUrl);activeObjectUrl=URL.createObjectURL(c.blob);audio.pause();audio.src=activeObjectUrl;try{await audio.play();showScreen('player');$('#playerName').textContent=c.name+' · Offline';$('#playerLocation').textContent='Saved playback · No internet required';$('#playerLogo').textContent='OFFLINE';$('#playStatus').textContent='Offline playback';$('#streamStatus').textContent='Playing saved recording';$('#playBtn').textContent='Ⅱ'}catch(err){toast('This recording could not be played in this browser.')}return}
+ const del=e.target.closest('[data-delete]');if(del){await deleteClip(del.dataset.delete);renderSaved();toast('Offline clip deleted')}
+});
+function renderCountries(){renderList('#countryStations',stations)}
+$('#countrySelect').addEventListener('change',()=>{toast('This version currently contains the Philippines station catalog.')});
+$('#privacyBtn').onclick=()=>toast('Privacy: favorites and saved clips are stored locally on this device.');
+$('#shareBtn').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'Philippines Radio FM',text:'Listen to Philippine radio stations.'});else{await navigator.clipboard.writeText(location.href);toast('App link copied')}}catch(e){}};
+async function loadStations(){
+ renderAll();
+ try{
+  const r=await fetch('https://de1.api.radio-browser.info/json/stations/bycountry/Philippines?hidebroken=true&order=votes&reverse=true&limit=100');
+  if(!r.ok)throw new Error('Directory unavailable');
+  const data=await r.json();
+  const used=new Set(stations.map(s=>s.name.toLowerCase()));
+  data.forEach((x,i)=>{if(x.name&&x.url_resolved&&!used.has(x.name.toLowerCase())){stations.push({id:'api'+i,name:x.name,frequency:x.tags?.split(',')[0]||'Live Radio',city:x.state||x.language||'Philippines',tag:x.name.slice(0,10),search:x.name,url:x.url_resolved,resolved:true});used.add(x.name.toLowerCase())}});
+  renderAll();
+ }catch(e){console.warn('Directory could not load; curated station names remain visible.',e)}
+}
+renderAll();loadStations();
+})();
+</script>
+</body>
+</html>
